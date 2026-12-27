@@ -1,0 +1,517 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#58CC02" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Lisango - Sesli, eğlenceli dil öğrenme platformu. Çocuklar ve yetişkinler için İngilizce, Almanca, Fransızca, Rusça ve Arapça." />
+  <title>Lisango - Dil Öğren</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- SPLASH / ONBOARDING -->
+  <div id="splash" class="splash">
+    <div class="splash-inner">
+      <div class="splash-mascot" aria-hidden="true">
+        <svg viewBox="0 0 160 160" width="140" height="140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lgBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7BEA3A"/>
+              <stop offset="100%" stop-color="#46B800"/>
+            </linearGradient>
+            <linearGradient id="lgBelly" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D9FFB3"/>
+              <stop offset="100%" stop-color="#B8F07A"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="80" cy="142" rx="46" ry="8" fill="#000" opacity=".08"/>
+          <g class="mascot-bounce">
+            <path d="M80 18c-30 0-52 20-52 50 0 34 22 58 52 58s52-24 52-58c0-30-22-50-52-50z" fill="url(#lgBody)"/>
+            <ellipse cx="80" cy="88" rx="30" ry="28" fill="url(#lgBelly)"/>
+            <ellipse cx="62" cy="62" rx="13" ry="15" fill="#fff"/>
+            <ellipse cx="98" cy="62" rx="13" ry="15" fill="#fff"/>
+            <g class="mascot-eyes">
+              <circle cx="65" cy="65" r="7" fill="#2D3A1E"/>
+              <circle cx="101" cy="65" r="7" fill="#2D3A1E"/>
+              <circle cx="67.5" cy="62.5" r="2.8" fill="#fff"/>
+              <circle cx="103.5" cy="62.5" r="2.8" fill="#fff"/>
+            </g>
+            <ellipse cx="80" cy="84" rx="6" ry="4.5" fill="#F59E0B"/>
+            <path d="M70 96 Q80 106 90 96" stroke="#2D3A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <ellipse cx="48" cy="82" rx="7" ry="4" fill="#FF9DB5" opacity=".6"/>
+            <ellipse cx="112" cy="82" rx="7" ry="4" fill="#FF9DB5" opacity=".6"/>
+            <path d="M52 28 L44 8 L64 22 Z" fill="#58CC02"/>
+            <path d="M108 28 L116 8 L96 22 Z" fill="#58CC02"/>
+            <path d="M54 27 L49 14 L61 24 Z" fill="#8EE85A"/>
+            <path d="M106 27 L111 14 L99 24 Z" fill="#8EE85A"/>
+            <path d="M118 110c10 2 18 10 18 20" stroke="#46B800" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="splash-logo">lisango</h1>
+      <p class="splash-tag">Konuşarak öğren, eğlenerek geliş!</p>
+      <div class="splash-actions">
+        <button class="btn btn-primary btn-xl" id="btnStart">Hadi Başlayalım!</button>
+        <p class="splash-note">Sesli öğrenme • Oyunlaştırma • Çocuk & Yetişkin</p>
+      </div>
+    </div>
+    <div class="splash-bubbles" aria-hidden="true">
+      <span style="--x:10%;--d:0s;--s:18px">A</span>
+      <span style="--x:25%;--d:1s;--s:26px">Hello</span>
+      <span style="--x:75%;--d:.5s;--s:22px">مرحبا</span>
+      <span style="--x:85%;--d:1.8s;--s:16px">Hallo</span>
+      <span style="--x:15%;--d:2.2s;--s:20px">Bonjour</span>
+      <span style="--x:70%;--d:1.2s;--s:24px">Привет</span>
+    </div>
+  </div>
+
+  <!-- ONBOARDING MODAL -->
+  <div id="onboard" class="overlay hidden">
+    <div class="onboard-card card-pop">
+      <div class="onboard-step" id="onboardStep"></div>
+    </div>
+  </div>
+
+  <!-- APP SHELL -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand" id="homeBrand" role="button" tabindex="0" title="Ana sayfa">
+        <div class="brand-mascot">
+          <svg viewBox="0 0 160 160" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <use href="#mascotMini"></use>
+          </svg>
+        </div>
+        <span class="brand-name">lisango</span>
+      </div>
+      <nav class="side-nav" aria-label="Ana menü">
+        <button class="nav-item active" data-page="learn"><span class="nav-ico">🏠</span><span class="nav-txt">Öğren</span></button>
+        <button class="nav-item" data-page="practice"><span class="nav-ico">🎯</span><span class="nav-txt">Alıştırma</span></button>
+        <button class="nav-item" data-page="video"><span class="nav-ico">🎬</span><span class="nav-txt">Video Ders</span></button>
+        <button class="nav-item" data-page="translate"><span class="nav-ico">🌐</span><span class="nav-txt">Çeviri</span></button>
+        <button class="nav-item" data-page="rank"><span class="nav-ico">🏆</span><span class="nav-txt">Sıralama</span></button>
+        <button class="nav-item" data-page="profile"><span class="nav-ico">👤</span><span class="nav-txt">Profil</span></button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="assistant-pill" id="btnAssistantSide">
+          <span class="assistant-pill-ico">🤖</span>
+          <span class="assistant-pill-txt"><b>Lisango</b><small>Yardımcı asistan</small></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-brand" id="mobileHome" aria-label="Ana sayfa">
+            <span class="mobile-mascot">🦜</span><span class="mobile-brand-name">lisango</span>
+          </button>
+          <div class="lang-picker" id="langPickerBtn" title="Dil değiştir">
+            <span class="lang-flag" id="topFlag">🇬🇧</span>
+            <span class="lang-name" id="topLangName">İngilizce</span>
+            <span class="lang-caret">▾</span>
+          </div>
+        </div>
+        <div class="topbar-stats">
+          <div class="stat-pill" title="Günlük seri">
+            <span class="stat-ico">🔥</span>
+            <span class="stat-val" id="statStreak">0</span>
+          </div>
+          <div class="stat-pill" title="Toplam puan (XP)">
+            <span class="stat-ico">💎</span>
+            <span class="stat-val" id="statXP">0</span>
+          </div>
+          <div class="stat-pill" title="Can">
+            <span class="stat-ico">❤️</span>
+            <span class="stat-val" id="statHearts">5</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="icon-btn" id="btnNotify" title="Hatırlatma bildirimi">🔔</button>
+          <div class="avatar-btn" id="btnAvatar" title="Profil"><span id="avatarLetter">K</span></div>
+        </div>
+      </header>
+
+      <div class="content" id="pageRoot">
+        <!-- LEARN PAGE -->
+        <section class="page active" id="page-learn">
+          <div class="learn-layout">
+            <div class="learn-path-col">
+              <div class="path-hero" id="pathHero">
+                <div class="path-hero-left">
+                  <p class="path-hero-kicker" id="heroKicker">BÖLÜM 1</p>
+                  <h2 class="path-hero-title" id="heroTitle">Temel Kelimeler</h2>
+                  <p class="path-hero-sub" id="heroSub">Önce öğren, sonra alıştırma yap!</p>
+                </div>
+                <div class="path-hero-mascot" id="heroMascot" aria-hidden="true">🦜</div>
+              </div>
+
+              <div class="path-controls">
+                <div class="audience-toggle" id="audienceToggle">
+                  <button class="aud-btn active" data-audience="adult">🧑 Yetişkin</button>
+                  <button class="aud-btn" data-audience="kid">🧒 Çocuk</button>
+                </div>
+                <div class="level-badge" id="levelBadge">Seviye: A1</div>
+              </div>
+
+              <div class="lesson-path" id="lessonPath">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="learn-side-col">
+              <div class="side-card league-card">
+                <div class="side-card-head">
+                  <h3>🏆 Ligim</h3>
+                  <span class="league-name" id="sideLeague">Bronz Ligi</span>
+                </div>
+                <div class="league-rank-row">
+                  <div class="league-rank-num" id="sideRank">#12</div>
+                  <p class="league-rank-note">Bu hafta <b id="sideWeekXP">0</b> XP kazandın</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" data-goto="rank">Sıralamayı gör →</button>
+              </div>
+
+              <div class="side-card goal-card">
+                <div class="side-card-head">
+                  <h3>🎯 Günlük Hedef</h3>
+                  <span class="goal-text" id="goalText">0 / 50 XP</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="goalFill" style="width:0%"></div></div>
+                <p class="goal-note" id="goalNote">Hedefine ulaşmak için bir ders tamamla!</p>
+              </div>
+
+              <div class="side-card progress-card">
+                <div class="side-card-head"><h3>📊 İlerleme</h3></div>
+                <div class="progress-stats">
+                  <div class="pstat"><span class="pstat-val" id="pstatLessons">0</span><span class="pstat-lbl">Ders</span></div>
+                  <div class="pstat"><span class="pstat-val" id="pstatWords">0</span><span class="pstat-lbl">Kelime</span></div>
+                  <div class="pstat"><span class="pstat-val" id="pstatTime">0dk</span><span class="pstat-lbl">Süre</span></div>
+                </div>
+              </div>
+
+              <div class="side-card remind-card">
+                <div class="side-card-head"><h3>🔔 Hatırlatma</h3></div>
+                <p class="remind-note" id="remindNote">Günlük hatırlatma kapalı.</p>
+                <div class="remind-row">
+                  <input type="time" id="remindTime" class="time-input" value="19:00" />
+                  <button class="btn btn-secondary btn-sm" id="btnSetRemind">Ayarla</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRACTICE PAGE -->
+        <section class="page" id="page-practice">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">PEKİŞTİR</p>
+              <h2 class="page-title">Alıştırma</h2>
+              <p class="page-sub">Öğrendiklerini güçlendir. Dinle, seç, çevir!</p>
+            </div>
+          </div>
+          <div class="practice-grid" id="practiceGrid">
+            <!-- rendered by JS -->
+          </div>
+        </section>
+
+        <!-- VIDEO PAGE -->
+        <section class="page" id="page-video">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">İZLE & ÖĞREN</p>
+              <h2 class="page-title">Video Dersler</h2>
+              <p class="page-sub">Kısa animasyonlu sahnelerle kelimeleri görerek öğren.</p>
+            </div>
+          </div>
+          <div class="video-layout">
+            <div class="video-player-card">
+              <div class="video-stage" id="videoStage">
+                <!-- animated scene rendered here -->
+              </div>
+              <div class="video-controls">
+                <button class="btn btn-secondary" id="videoPrev">◀ Önceki</button>
+                <button class="btn btn-primary" id="videoPlay">▶ Oynat</button>
+                <button class="btn btn-secondary" id="videoNext">Sonraki ▶</button>
+              </div>
+              <div class="video-caption" id="videoCaption"></div>
+            </div>
+            <div class="video-list" id="videoList">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- TRANSLATE PAGE -->
+        <section class="page" id="page-translate">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">HIZLI ÇEVİRİ</p>
+              <h2 class="page-title">Çeviri</h2>
+              <p class="page-sub">Kelime veya cümle yaz, anında çevirisini gör ve dinle.</p>
+            </div>
+          </div>
+          <div class="translate-card">
+            <div class="translate-row">
+              <div class="translate-side">
+                <label class="tr-label">Türkçe</label>
+                <textarea id="trInput" class="tr-textarea" placeholder="Çevirmek istediğini yaz... (örn: merhaba)"></textarea>
+                <div class="tr-actions">
+                  <button class="btn btn-ghost btn-sm" id="trClear">Temizle</button>
+                  <button class="btn btn-ghost btn-sm" id="trSpeakInput">🔊 Dinle</button>
+                </div>
+              </div>
+              <div class="translate-mid">
+                <button class="swap-btn" id="trSwap" title="Yön değiştir">⇄</button>
+              </div>
+              <div class="translate-side">
+                <label class="tr-label" id="trTargetLabel">İngilizce</label>
+                <div id="trOutput" class="tr-output" aria-live="polite">Çeviri burada görünecek...</div>
+                <div class="tr-actions">
+                  <button class="btn btn-primary btn-sm" id="trSpeakOutput">🔊 Sesli oku</button>
+                  <button class="btn btn-ghost btn-sm" id="trCopy">Kopyala</button>
+                </div>
+              </div>
+            </div>
+            <div class="tr-suggestions">
+              <span class="tr-sug-label">Hızlı dene:</span>
+              <div class="tr-chips" id="trChips"></div>
+            </div>
+          </div>
+          <div class="dict-card">
+            <h3>📖 Mini Sözlük</h3>
+            <p class="dict-sub">Bu dilde öğrendiğin kelimeler</p>
+            <div class="dict-list" id="dictList"></div>
+          </div>
+        </section>
+
+        <!-- RANK PAGE -->
+        <section class="page" id="page-rank">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">LİDERLİK TABLOSU</p>
+              <h2 class="page-title">Sıralama</h2>
+              <p class="page-sub">XP kazan, lig atla, zirveye çık!</p>
+            </div>
+          </div>
+          <div class="rank-layout">
+            <div class="rank-card">
+              <div class="league-banner" id="leagueBanner">
+                <div class="league-banner-ico" id="leagueBannerIco">🥉</div>
+                <div>
+                  <h3 id="leagueBannerName">Bronz Ligi</h3>
+                  <p id="leagueBannerSub">İlk 5'e gir, bir üst lige çık!</p>
+                </div>
+              </div>
+              <div class="rank-list" id="rankList"></div>
+            </div>
+            <div class="rank-side">
+              <div class="side-card">
+                <div class="side-card-head"><h3>💎 Tüm Ligler</h3></div>
+                <ul class="league-tiers">
+                  <li class="tier" data-tier="bronze"><span>🥉</span> Bronz <small>0+ XP</small></li>
+                  <li class="tier" data-tier="silver"><span>🥈</span> Gümüş <small>500+ XP</small></li>
+                  <li class="tier" data-tier="gold"><span>🥇</span> Altın <small>1500+ XP</small></li>
+                  <li class="tier" data-tier="diamond"><span>💠</span> Elmas <small>3000+ XP</small></li>
+                </ul>
+              </div>
+              <div class="side-card">
+                <div class="side-card-head"><h3>⭐ Senin Durumun</h3></div>
+                <div class="my-rank-box">
+                  <div class="my-rank-big" id="myRankBig">#--</div>
+                  <div class="my-rank-meta">
+                    <div><b id="myRankXP">0</b> XP</div>
+                    <div><b id="myRankStreak">0</b> gün seri</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE PAGE -->
+        <section class="page" id="page-profile">
+          <div class="page-header">
+            <div>
+              <p class="page-kicker">HESABIM</p>
+              <h2 class="page-title">Profil & Ayarlar</h2>
+              <p class="page-sub">İlerlemeni takip et, hedefini ve hatırlatmanı ayarla.</p>
+            </div>
+          </div>
+          <div class="profile-layout">
+            <div class="profile-card profile-main">
+              <div class="profile-hero">
+                <div class="profile-avatar-big" id="profileAvatar">K</div>
+                <div>
+                  <h3 id="profileName">Kullanıcı</h3>
+                  <p id="profileMode" class="muted">Yetişkin modu • A1</p>
+                </div>
+              </div>
+              <div class="profile-form">
+                <label class="field">
+                  <span>İsim</span>
+                  <input type="text" id="inpName" class="text-input" placeholder="Adın" maxlength="24" />
+                </label>
+                <label class="field">
+                  <span>Günlük hedef (XP)</span>
+                  <select id="inpGoal" class="text-input">
+                    <option value="20">20 XP - Rahat</option>
+                    <option value="50" selected>50 XP - Normal</option>
+                    <option value="100">100 XP - Ciddi</option>
+                    <option value="150">150 XP - Efsane</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Mod</span>
+                  <select id="inpAudience" class="text-input">
+                    <option value="adult">🧑 Yetişkin</option>
+                    <option value="kid">🧒 Çocuk</option>
+                  </select>
+                </label>
+                <button class="btn btn-primary" id="btnSaveProfile">Kaydet</button>
+              </div>
+            </div>
+            <div class="profile-side">
+              <div class="side-card">
+                <div class="side-card-head"><h3>📈 Öğrenme Özeti</h3></div>
+                <div class="summary-list">
+                  <div class="summary-row"><span>Toplam XP</span><b id="sumXP">0</b></div>
+                  <div class="summary-row"><span>Seviye</span><b id="sumLevel">1</b></div>
+                  <div class="summary-row"><span>Seri</span><b id="sumStreak">0 gün</b></div>
+                  <div class="summary-row"><span>Tamamlanan ders</span><b id="sumLessons">0</b></div>
+                  <div class="summary-row"><span>Öğrenilen kelime</span><b id="sumWords">0</b></div>
+                  <div class="summary-row"><span>Toplam süre</span><b id="sumTime">0 dk</b></div>
+                  <div class="summary-row"><span>Doğruluk</span><b id="sumAcc">-%</b></div>
+                </div>
+              </div>
+              <div class="side-card danger-zone">
+                <div class="side-card-head"><h3>⚙️ Diğer</h3></div>
+                <button class="btn btn-ghost btn-sm" id="btnInstall">📲 Uygulamayı Yükle (PWA)</button>
+                <button class="btn btn-ghost btn-sm" id="btnReset">Sıfırla (ilerlemeyi sil)</button>
+                <p class="muted small">APK için: README.md dosyasındaki PWABuilder adımlarını izle.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <!-- LESSON / QUIZ OVERLAY -->
+  <div id="lessonOverlay" class="overlay hidden">
+    <div class="lesson-shell">
+      <div class="lesson-top">
+        <button class="icon-btn close-lesson" id="btnCloseLesson" aria-label="Kapat">✕</button>
+        <div class="lesson-progress-track"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+        <div class="lesson-hearts" id="lessonHearts">❤️ 5</div>
+      </div>
+      <div class="lesson-body" id="lessonBody">
+        <!-- dynamic -->
+      </div>
+      <div class="lesson-footer" id="lessonFooter">
+        <div class="lesson-feedback hidden" id="lessonFeedback">
+          <div class="feedback-icon" id="feedbackIcon">✅</div>
+          <div>
+            <div class="feedback-title" id="feedbackTitle">Harika!</div>
+            <div class="feedback-sub" id="feedbackSub"></div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-xl btn-block" id="btnLessonAction" disabled>Kontrol Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASSISTANT PANEL -->
+  <div id="assistantPanel" class="assistant-panel hidden" aria-live="polite">
+    <div class="assistant-head">
+      <div class="assistant-head-left">
+        <div class="assistant-avatar">🦜</div>
+        <div>
+          <div class="assistant-name">Lisango Asistan</div>
+          <div class="assistant-status">Buradayım, yardımcı olabilirim</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnCloseAssistant" aria-label="Kapat">✕</button>
+    </div>
+    <div class="assistant-messages" id="assistantMessages"></div>
+    <div class="assistant-quick" id="assistantQuick">
+      <button class="quick-chip" data-q="Nasıl çalışır?">Nasıl çalışır?</button>
+      <button class="quick-chip" data-q="Günlük hedefim">Günlük hedefim</button>
+      <button class="quick-chip" data-q="Beni motive et">Beni motive et</button>
+      <button class="quick-chip" data-q="Hatırlatma kur">Hatırlatma kur</button>
+    </div>
+    <form class="assistant-input-row" id="assistantForm">
+      <input type="text" id="assistantInput" class="assistant-input" placeholder="Bir şey sor..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary assistant-send">Gönder</button>
+    </form>
+  </div>
+  <button class="assistant-fab" id="assistantFab" aria-label="Yardımcı asistanı aç">
+    <span class="assistant-fab-ico">🦜</span>
+    <span class="assistant-fab-txt">Asistan</span>
+  </button>
+
+  <!-- LANGUAGE PICKER MODAL -->
+  <div id="langModal" class="overlay hidden">
+    <div class="modal-card card-pop">
+      <div class="modal-head">
+        <h3>Bir dil seç</h3>
+        <button class="icon-btn" id="btnCloseLang">✕</button>
+      </div>
+      <p class="modal-sub">Hangi dili öğrenmek istiyorsun? İstediğin zaman değiştirebilirsin.</p>
+      <div class="lang-grid" id="langGrid"></div>
+    </div>
+  </div>
+
+  <!-- GENERIC CONFIRM / INFO MODAL -->
+  <div id="infoModal" class="overlay hidden">
+    <div class="modal-card card-pop modal-sm">
+      <div class="modal-head">
+        <h3 id="infoModalTitle">Bilgi</h3>
+        <button class="icon-btn" id="btnCloseInfo">✕</button>
+      </div>
+      <div class="modal-body" id="infoModalBody"></div>
+      <div class="modal-foot" id="infoModalFoot">
+        <button class="btn btn-primary" id="btnOkInfo">Tamam</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SVG SYMBOLS -->
+  <svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="lgBody2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7BEA3A"/>
+        <stop offset="100%" stop-color="#46B800"/>
+      </linearGradient>
+      <linearGradient id="lgBelly2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#D9FFB3"/>
+        <stop offset="100%" stop-color="#B8F07A"/>
+      </linearGradient>
+      <g id="mascotMini">
+        <path d="M80 18c-30 0-52 20-52 50 0 34 22 58 52 58s52-24 52-58c0-30-22-50-52-50z" fill="url(#lgBody2)"/>
+        <ellipse cx="80" cy="88" rx="30" ry="28" fill="url(#lgBelly2)"/>
+        <ellipse cx="62" cy="62" rx="13" ry="15" fill="#fff"/>
+        <ellipse cx="98" cy="62" rx="13" ry="15" fill="#fff"/>
+        <circle cx="65" cy="65" r="7" fill="#2D3A1E"/>
+        <circle cx="101" cy="65" r="7" fill="#2D3A1E"/>
+        <circle cx="67.5" cy="62.5" r="2.8" fill="#fff"/>
+        <circle cx="103.5" cy="62.5" r="2.8" fill="#fff"/>
+        <ellipse cx="80" cy="84" rx="6" ry="4.5" fill="#F59E0B"/>
+        <path d="M70 96 Q80 106 90 96" stroke="#2D3A1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M52 28 L44 8 L64 22 Z" fill="#58CC02"/>
+        <path d="M108 28 L116 8 L96 22 Z" fill="#58CC02"/>
+      </g>
+    </defs>
+  </svg>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
